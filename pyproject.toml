@@ -59,7 +59,7 @@ dev = [
 Homepage = "https://github.com/julianschelb/locisimiles"
 Documentation = "https://julianschelb.github.io/locisimiles/"
 Repository = "https://github.com/julianschelb/locisimiles"
-"Dataset Explorer" = "https://julianschelb.github.io/loci-similes-demo-page/"
+"Dataset Explorer" = "https://www.loci-similes.net/"
 Paper = "https://arxiv.org/abs/2601.07533"
 
 [project.scripts]
