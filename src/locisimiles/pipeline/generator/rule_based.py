@@ -847,10 +847,11 @@ class RuleBasedCandidateGenerator(CandidateGeneratorBase):
         """Load the POS tagging model (lazy loading)."""
         if self._pos_model is None and TORCH_AVAILABLE:
             self._pos_tokenizer = XLMRobertaTokenizer.from_pretrained(self.pos_model_name)
-            self._pos_model = XLMRobertaForTokenClassification.from_pretrained(self.pos_model_name)
+            model = XLMRobertaForTokenClassification.from_pretrained(self.pos_model_name)
             if self.device == "cuda" and torch.cuda.is_available():
-                self._pos_model = self._pos_model.to("cuda")
-            self._pos_model.eval()
+                model = model.to("cuda")
+            model.eval()
+            self._pos_model = model
 
     def _load_spacy_model(self) -> None:
         """Load the spaCy model (lazy loading)."""
