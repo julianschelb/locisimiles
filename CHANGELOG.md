@@ -2,6 +2,26 @@
 
 <!-- version list -->
 
+## v2.1.4 (2026-12-16)
+
+### Bug Fixes
+
+- Keep pyarrow below 26 where cltk holds NumPy below 2, and type the POS model load for current mypy
+  ([`4c921c3`](https://github.com/julianschelb/locisimiles/commit/4c921c34db7cf2913592869d4b8266dd201b6543))
+
+### Documentation
+
+- Link the Loci Similes Dataset Explorer from the README, the docs and the package metadata
+  ([`f285e9a`](https://github.com/julianschelb/locisimiles/commit/f285e9a8a5942fc0622c243aac546516ee36f2ea))
+
+- Point the Dataset Explorer links to www.loci-similes.net
+  ([`784f5c4`](https://github.com/julianschelb/locisimiles/commit/784f5c469a558c3f048e1f04bf43ccb2c300142a))
+
+- Rewrite the Latin BERT tokenizer page in a neutral tone
+  ([#22](https://github.com/julianschelb/locisimiles/pull/22),
+  [`abe8652`](https://github.com/julianschelb/locisimiles/commit/abe865283866de2e55a43e4090c6147faea17b07))
+
+
 ## v2.1.3 (2026-08-31)
 
 ### Bug Fixes
