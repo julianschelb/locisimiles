@@ -38,7 +38,7 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/julianschelb/locisimiles
     - icon: fontawesome/solid/diagram-project
-      link: https://julianschelb.github.io/loci-similes-demo-page/
+      link: https://www.loci-similes.net/
       name: Loci Similes Dataset Explorer
   generator: false
 

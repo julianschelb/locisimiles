@@ -3,9 +3,10 @@
 **LociSimiles** is a Python package for finding intertextual links in Latin literature using pre-trained language models.
 
 **Dataset Explorer:** browse the Loci Similes benchmark in your browser at
-[julianschelb.github.io/loci-similes-demo-page](https://julianschelb.github.io/loci-similes-demo-page/): the 1,490
-expert-verified references between Latin authors, each passage beside its
-source, with word-level edit operations and English translations.
+[www.loci-similes.net](https://www.loci-similes.net/): the 1,490 expert-verified
+references between Latin authors, each passage beside its source, with English
+translations, word-level annotations and every published version of the dataset
+to download.
 
 ## Basic Usage
 
