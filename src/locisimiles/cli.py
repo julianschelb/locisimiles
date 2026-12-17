@@ -134,6 +134,15 @@ CSV Format:
         help="Disable built-in Latin stopword filtering for contextual retrieval",
     )
     parser.add_argument(
+        "--latin-bert-subword-encoder",
+        type=Path,
+        default=None,
+        help=(
+            "Path to Latin BERT's latin.subword.encoder (from github.com/dbamman/latin-bert); "
+            "required for Latin BERT checkpoints such as ashleygong03/bamman-burns-latin-bert"
+        ),
+    )
+    parser.add_argument(
         "--word2vec-model-path",
         type=Path,
         default=None,
@@ -328,6 +337,7 @@ CSV Format:
                 max_length=args.latin_bert_max_length,
                 min_token_length=args.latin_bert_min_token_length,
                 use_stopword_filter=not args.latin_bert_disable_stopword_filter,
+                subword_encoder_path=args.latin_bert_subword_encoder,
             )
         elif args.pipeline == "latin-bert-two-stage":
             if args.verbose:
@@ -344,6 +354,7 @@ CSV Format:
                 max_length=args.latin_bert_max_length,
                 min_token_length=args.latin_bert_min_token_length,
                 use_stopword_filter=not args.latin_bert_disable_stopword_filter,
+                subword_encoder_path=args.latin_bert_subword_encoder,
             )
         elif args.pipeline == "tfidf-retrieval":
             if args.verbose:

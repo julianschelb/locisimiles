@@ -56,6 +56,7 @@ python -c "from cltk.data.fetch import FetchCorpus; FetchCorpus(language='lat').
 | `--latin-bert-max-length` | `256` | Max tokenized sequence length for contextual retrieval |
 | `--latin-bert-min-token-length` | `2` | Min token length for contextual scoring |
 | `--latin-bert-disable-stopword-filter` | `False` | Disable built-in Latin stopword filtering |
+| `--latin-bert-subword-encoder` | none | Path to Latin BERT's `latin.subword.encoder`; required for Latin BERT checkpoints |
 | `--word2vec-model-path` | package default path | Local gensim `.model` path (Word2Vec pipeline) |
 | `--word2vec-interval` | `0` | Max token gap for Word2Vec bigrams |
 | `--word2vec-order-free` | `False` | Use order-insensitive bigrams |
@@ -104,10 +105,16 @@ Word2Vec mode expects pre-lemmatized text in the CSV `text` column.
 
 Token-level contextual similarity using a BERT model (Gong-style approach):
 
+Latin BERT needs its own subword encoder: download `latin.subword.encoder` from
+the [Latin BERT repository](https://github.com/dbamman/latin-bert)
+(`models/subword_tokenizer_latin/`) and pass it with `--latin-bert-subword-encoder`
+(see [Latin BERT tokenizer](latin-bert-tokenizer.md)):
+
 ```bash
 locisimiles query.csv source.csv -o results.csv \
     --pipeline latin-bert-retrieval \
     --latin-bert-model ashleygong03/bamman-burns-latin-bert \
+    --latin-bert-subword-encoder ./models/latin.subword.encoder \
     --latin-bert-max-length 256 \
     --top-k 20 \
     --threshold 0.85
@@ -130,6 +137,7 @@ Combines contextual token retrieval with classification:
 locisimiles query.csv source.csv -o results.csv \
     --pipeline latin-bert-two-stage \
     --latin-bert-model ashleygong03/bamman-burns-latin-bert \
+    --latin-bert-subword-encoder ./models/latin.subword.encoder \
     --classification-model julian-schelb/xlm-roberta-large-class-lat-intertext-v1 \
     --top-k 20 \
     --threshold 0.85

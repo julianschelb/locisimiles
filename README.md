@@ -133,10 +133,15 @@ locisimiles query.csv source.csv -o results.csv \
 
 ### Latin BERT Retrieval Example (Gong-Style)
 
+Latin BERT needs its own subword encoder: download `latin.subword.encoder` from
+the [Latin BERT repository](https://github.com/dbamman/latin-bert)
+(`models/subword_tokenizer_latin/`) and pass its path:
+
 ```bash
 locisimiles query.csv source.csv -o results.csv \
   --pipeline latin-bert-retrieval \
   --latin-bert-model ashleygong03/bamman-burns-latin-bert \
+  --latin-bert-subword-encoder ./models/latin.subword.encoder \
   --top-k 20 \
   --threshold 0.85
 ```

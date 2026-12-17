@@ -18,6 +18,10 @@ class LatinBertTwoStagePipeline(Pipeline):
 
     Stage 1 performs contextual token-level retrieval.
     Stage 2 applies a sequence classifier for reranking/labeling.
+
+    Pass ``subword_encoder_path`` (Latin BERT's ``latin.subword.encoder``) to
+    retrieve with a Latin BERT checkpoint, whose HuggingFace conversions ship no
+    usable tokenizer.
     """
 
     def __init__(
@@ -36,6 +40,7 @@ class LatinBertTwoStagePipeline(Pipeline):
         max_length: int = 256,
         min_token_length: int = 2,
         use_stopword_filter: bool = True,
+        subword_encoder_path: str | Path | None = None,
     ):
         super().__init__(
             generator=LatinBertContextualCandidateGenerator(
@@ -45,6 +50,7 @@ class LatinBertTwoStagePipeline(Pipeline):
                 max_length=max_length,
                 min_token_length=min_token_length,
                 use_stopword_filter=use_stopword_filter,
+                subword_encoder_path=subword_encoder_path,
             ),
             judge=ClassificationJudge(
                 classification_name=classification_name,
