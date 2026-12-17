@@ -57,6 +57,14 @@ except ImportError:
 # Default configuration
 # =============================================================================
 
+# LatinCy publishes its spaCy models as wheels on the Hugging Face Hub; the
+# la-core-web-lg name on PyPI only holds a yanked placeholder.
+LATINCY_INSTALL_HINT = (
+    "Install the default LatinCy model from https://huggingface.co/latincy/la_core_web_lg, "
+    "for example: pip install https://huggingface.co/latincy/la_core_web_lg/resolve/main/"
+    "la_core_web_lg-3.9.8-py3-none-any.whl"
+)
+
 DEFAULT_CONFIG = {
     "min_shared_words": 2,  # Minimum non-stopword matches required
     "min_complura": 4,  # Minimum adjacent tokens for complura matches
@@ -266,8 +274,9 @@ class RuleBasedCandidateGenerator(CandidateGeneratorBase):
             )
         if self.use_similarity and not SPACY_AVAILABLE:
             raise ImportError(
-                "Similarity filter requires spacy. "
-                "Install with: pip install spacy && python -m spacy download la_core_web_lg"
+                "Similarity filter requires spacy and the LatinCy model la_core_web_lg. "
+                "Install spacy with: pip install 'locisimiles[rule-based]'. "
+                f"{LATINCY_INSTALL_HINT}"
             )
 
     # ---------- CandidateGeneratorBase ----------
@@ -856,7 +865,13 @@ class RuleBasedCandidateGenerator(CandidateGeneratorBase):
     def _load_spacy_model(self) -> None:
         """Load the spaCy model (lazy loading)."""
         if self._spacy_nlp is None and SPACY_AVAILABLE:
-            self._spacy_nlp = spacy.load(self.spacy_model_name)
+            try:
+                self._spacy_nlp = spacy.load(self.spacy_model_name)
+            except OSError as exc:
+                raise OSError(
+                    f"The spaCy model {self.spacy_model_name!r} for the similarity filter is "
+                    f"not installed. {LATINCY_INSTALL_HINT}"
+                ) from exc
 
     def _apply_htrg(self, matches: List[List[Any]]) -> List[List[Any]]:
         """Apply HTRG (Part-of-Speech) filter."""
