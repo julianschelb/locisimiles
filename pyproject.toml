@@ -8,7 +8,7 @@ authors = [
 ]
 readme = "README.md"
 # Python 3.14 support depends on PyTorch/ChromaDB/spaCy releasing compatible wheels.
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.11,<3.15"
 dependencies = [
     "numpy (>=1.24.0,<3.0.0)",
     "pandas (>=2.0.0,<3.0.0)",
@@ -105,7 +105,7 @@ docs-deploy = "mkdocs gh-deploy --force"
 # ---------- Ruff ----------
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 100
 src = ["src", "tests"]
 
@@ -123,7 +123,7 @@ ignore = [
     "E501",   # line too long (formatter handles this)
     "E702",   # multiple-statements-on-one-line (used in test mocks)
     "SIM108", # ternary operator (readability)
-    "B905",   # zip strict (py310 compat)
+    "B905",   # zip strict
     "UP006",  # non-PEP585 annotation — modernise Dict→dict etc. later
     "UP007",  # X | Y union syntax (needs runtime support)
     "UP035",  # deprecated typing imports — modernise later
@@ -141,7 +141,7 @@ known-first-party = ["locisimiles", "locisimiles_gui"]
 
 [tool.mypy]
 # Matches CI's typecheck job (which runs on 3.12), not the package's minimum
-# supported Python (3.10): newer numpy releases ship inline .pyi stubs using
+# supported Python (3.11): newer numpy releases ship inline .pyi stubs using
 # PEP 695 `type` statements, which mypy refuses to parse when python_version
 # is set below 3.12, regardless of the interpreter mypy itself runs under.
 python_version = "3.12"

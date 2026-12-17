@@ -4,7 +4,7 @@ This guide covers setting up a development environment and contributing to LociS
 
 ## Prerequisites
 
-- Python 3.10 or higher
+- Python 3.11 or higher
 - Git
 - pip package manager
 

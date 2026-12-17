@@ -4,7 +4,7 @@ This document covers setup and workflows for contributing to LociSimiles.
 
 ## Prerequisites
 
-- Python 3.10 - 3.13
+- Python 3.11 - 3.14
 - pip or poetry
 
 ## Installation
@@ -118,7 +118,7 @@ pull request to `main`. It executes four parallel jobs:
 |---|---|
 | **Lint & Format** | Ruff check + format check |
 | **Type Check** | Mypy on Python 3.12 |
-| **Test** | Pytest on Python 3.10 – 3.13 |
+| **Test** | Pytest on Python 3.11 – 3.14 |
 | **Docs Build** | `mkdocs build --strict` |
 
 After all CI jobs pass on `main`, a **Deploy Docs** job publishes the
