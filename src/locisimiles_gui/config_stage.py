@@ -398,7 +398,7 @@ def build_config_stage() -> tuple[gr.Step, dict]:
                         "julian-schelb/multilingual-e5-large-emb-lat-intertext-v1",
                         "julian-schelb/granite-embedding-107m-emb-lat-intertext-v1",
                         "julian-schelb/granite-embedding-278m-emb-lat-intertext-v1",
-                        "julian-schelb/sphilberta-emb-lat-intertext-v1",
+                        "julian-schelb/SPhilBerta-emb-lat-intertext-v1",
                         "julian-schelb/bge-m3-emb-lat-intertext-v1",
                     ],
                     value="julian-schelb/multilingual-e5-large-emb-lat-intertext-v1",
