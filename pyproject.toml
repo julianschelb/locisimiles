@@ -22,7 +22,8 @@ dependencies = [
 
 [project.optional-dependencies]
 gui = [
-    "gradio (>=5.49.1)",
+    # The GUI passes theme= to launch(), which Gradio 5 does not accept.
+    "gradio (>=6.0.0,<7.0.0)",
     "audioop-lts (>=0.2.1) ; python_version >= '3.13'",
 ]
 rule-based = [
