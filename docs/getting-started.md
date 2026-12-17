@@ -6,7 +6,7 @@ This guide will help you get started with LociSimiles for finding intertextual l
 
 ### Prerequisites
 
-- Python 3.10 or higher
+- Python 3.11 or higher
 - pip package manager
 
 ### Installing from PyPI

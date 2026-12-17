@@ -27,7 +27,7 @@ pip install "locisimiles[lexical]"
 CLTK — used for Latin tokenization/lemmatization — has no release that
 supports Python 3.13: the newest 1.x requires `<3.13`, and its 2.x rewrite
 requires `>=3.13` with an incompatible API. These three pipelines are
-therefore only available on Python 3.10–3.12; on 3.13 the extra installs
+therefore only available on Python 3.11–3.12; on 3.13 and newer the extra installs
 without CLTK, and using them raises a clear `ImportError`.
 
 CLTK also needs its Latin corpus data fetched once (a one-time download, not run automatically):
