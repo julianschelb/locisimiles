@@ -125,3 +125,69 @@ class TestContextualPipelines:
         pipeline = LatinBertTwoStagePipeline(model_name="dummy/model")
         assert mock_judge.called
         assert pipeline.judge is mock_judge.return_value
+
+
+class _AutoModelNeedsModelType:
+    """Mimics transformers 5, which refuses a config.json without model_type."""
+
+    calls: list = []
+
+    @classmethod
+    def from_pretrained(cls, model_ref, **kwargs):
+        cls.calls.append((model_ref, kwargs))
+        if "config" not in kwargs:
+            raise ValueError(f"Unrecognized model in {model_ref}. Should have a `model_type` key")
+        return "model"
+
+
+class TestModelLoading:
+    @patch(
+        "locisimiles.pipeline.generator.contextual_bert.AutoModel",
+        _AutoModelNeedsModelType,
+    )
+    def test_config_without_model_type_is_loaded_as_bert(self, monkeypatch):
+        import transformers
+
+        from locisimiles.pipeline.generator.contextual_bert import (
+            LatinBertContextualCandidateGenerator,
+        )
+
+        monkeypatch.setattr(
+            transformers.PretrainedConfig,
+            "get_config_dict",
+            classmethod(lambda cls, ref, **kw: ({"hidden_size": 768}, {})),
+        )
+        monkeypatch.setattr(
+            transformers.BertConfig,
+            "from_pretrained",
+            classmethod(lambda cls, ref, **kw: f"bert config of {ref}"),
+        )
+        _AutoModelNeedsModelType.calls = []
+
+        model = LatinBertContextualCandidateGenerator._load_model("latin-bert")
+
+        assert model == "model"
+        assert _AutoModelNeedsModelType.calls[-1] == (
+            "latin-bert",
+            {"config": "bert config of latin-bert"},
+        )
+
+    @patch(
+        "locisimiles.pipeline.generator.contextual_bert.AutoModel",
+        _AutoModelNeedsModelType,
+    )
+    def test_other_load_errors_are_not_masked(self, monkeypatch):
+        import pytest
+        import transformers
+
+        from locisimiles.pipeline.generator.contextual_bert import (
+            LatinBertContextualCandidateGenerator,
+        )
+
+        monkeypatch.setattr(
+            transformers.PretrainedConfig,
+            "get_config_dict",
+            classmethod(lambda cls, ref, **kw: ({"model_type": "bert"}, {})),
+        )
+        with pytest.raises(ValueError, match="Unrecognized model"):
+            LatinBertContextualCandidateGenerator._load_model("broken-model")
