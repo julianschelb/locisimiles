@@ -303,7 +303,6 @@ def build_results_stage() -> tuple[gr.Step, dict[str, Any]]:
                     wrap=True,
                     max_height=600,
                     column_count=3,
-                    column_limits=(3, 3),
                 )
 
             # Right column: Matching source segments
