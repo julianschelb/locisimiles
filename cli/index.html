@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1101,7 +1101,7 @@
 <p>CLTK — used for Latin tokenization/lemmatization — has no release that
 supports Python 3.13: the newest 1.x requires <code>&lt;3.13</code>, and its 2.x rewrite
 requires <code>&gt;=3.13</code> with an incompatible API. These three pipelines are
-therefore only available on Python 3.10–3.12; on 3.13 the extra installs
+therefore only available on Python 3.11–3.12; on 3.13 and newer the extra installs
 without CLTK, and using them raises a clear <code>ImportError</code>.</p>
 <p>CLTK also needs its Latin corpus data fetched once (a one-time download, not run automatically):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from cltk.data.fetch import FetchCorpus; FetchCorpus(language='lat').import_corpus('lat_models_cltk')"</span>
@@ -1179,6 +1179,11 @@ without CLTK, and using them raises a clear <code>ImportError</code>.</p>
 <td><code>--latin-bert-disable-stopword-filter</code></td>
 <td><code>False</code></td>
 <td>Disable built-in Latin stopword filtering</td>
+</tr>
+<tr>
+<td><code>--latin-bert-subword-encoder</code></td>
+<td>none</td>
+<td>Path to Latin BERT's <code>latin.subword.encoder</code>; required for Latin BERT checkpoints</td>
 </tr>
 <tr>
 <td><code>--word2vec-model-path</code></td>
@@ -1265,12 +1270,17 @@ without CLTK, and using them raises a clear <code>ImportError</code>.</p>
 <p>Word2Vec mode expects pre-lemmatized text in the CSV <code>text</code> column.</p>
 <h2 id="latin-bert-retrieval-flow">Latin BERT Retrieval Flow<a class="headerlink" href="#latin-bert-retrieval-flow" title="Permanent link">&para;</a></h2>
 <p>Token-level contextual similarity using a BERT model (Gong-style approach):</p>
+<p>Latin BERT needs its own subword encoder: download <code>latin.subword.encoder</code> from
+the <a href="https://github.com/dbamman/latin-bert">Latin BERT repository</a>
+(<code>models/subword_tokenizer_latin/</code>) and pass it with <code>--latin-bert-subword-encoder</code>
+(see <a href="../latin-bert-tokenizer/">Latin BERT tokenizer</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>locisimiles<span class="w"> </span>query.csv<span class="w"> </span>source.csv<span class="w"> </span>-o<span class="w"> </span>results.csv<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--pipeline<span class="w"> </span>latin-bert-retrieval<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--latin-bert-model<span class="w"> </span>ashleygong03/bamman-burns-latin-bert<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>--latin-bert-max-length<span class="w"> </span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>--top-k<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span>--threshold<span class="w"> </span><span class="m">0</span>.85
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>--latin-bert-subword-encoder<span class="w"> </span>./models/latin.subword.encoder<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>--latin-bert-max-length<span class="w"> </span><span class="m">256</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span>--top-k<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span>--threshold<span class="w"> </span><span class="m">0</span>.85
 </code></pre></div>
 <p>Or use a local model directory:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>locisimiles<span class="w"> </span>query.csv<span class="w"> </span>source.csv<span class="w"> </span>-o<span class="w"> </span>results.csv<span class="w"> </span><span class="se">\</span>
@@ -1283,9 +1293,10 @@ without CLTK, and using them raises a clear <code>ImportError</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>locisimiles<span class="w"> </span>query.csv<span class="w"> </span>source.csv<span class="w"> </span>-o<span class="w"> </span>results.csv<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--pipeline<span class="w"> </span>latin-bert-two-stage<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>--latin-bert-model<span class="w"> </span>ashleygong03/bamman-burns-latin-bert<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span>--classification-model<span class="w"> </span>julian-schelb/xlm-roberta-large-class-lat-intertext-v1<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span>--top-k<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span>--threshold<span class="w"> </span><span class="m">0</span>.85
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span>--latin-bert-subword-encoder<span class="w"> </span>./models/latin.subword.encoder<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span>--classification-model<span class="w"> </span>julian-schelb/xlm-roberta-large-class-lat-intertext-v1<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span>--top-k<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span>--threshold<span class="w"> </span><span class="m">0</span>.85
 </code></pre></div>
 <h2 id="tf-idf-retrieval-flow">TF-IDF Retrieval Flow<a class="headerlink" href="#tf-idf-retrieval-flow" title="Permanent link">&para;</a></h2>
 <p>Lexical retrieval over (optionally lemmatized) Latin text, no trained model required:</p>
