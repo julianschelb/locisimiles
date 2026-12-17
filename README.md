@@ -8,6 +8,18 @@ references between Latin authors, each passage beside its source, with English
 translations, word-level annotations and every published version of the dataset
 to download.
 
+**Online demos:** try LociSimiles in the browser, without installing anything, on
+Hugging Face Spaces:
+
+- [Loci Similes Demo](https://huggingface.co/spaces/julian-schelb/Loci-Similes-Demo):
+  the full GUI. Upload a query and a source document and run any of the pipelines.
+- [Latin Intertextuality Classifier](https://huggingface.co/spaces/julian-schelb/latin-intertextuality-classifier):
+  enter two passages and get the probability of an intertextual link from the
+  default classifier, `xlm-roberta-large-class-lat-intertext-v1`.
+
+The free Spaces fall asleep after about two days without visitors; the first visit
+then takes about a minute to wake them.
+
 ## Installation
 
 LociSimiles requires Python 3.11 or newer:
@@ -245,7 +257,10 @@ See the [Training module docs](https://julianschelb.github.io/locisimiles/api/tr
 
 ## Optional Gradio GUI
 
-Install the optional GUI extra to experiment with a minimal Gradio front end:
+The GUI also runs online as the
+[Loci Similes Demo](https://huggingface.co/spaces/julian-schelb/Loci-Similes-Demo)
+on Hugging Face Spaces (allow about a minute for the first visit after a quiet
+spell, while the Space wakes up). Install the optional GUI extra to run it locally:
 
 ```bash
 pip install locisimiles[gui]

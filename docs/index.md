@@ -9,6 +9,18 @@ LociSimiles enables researchers to detect textual reuse, quotations, and allusio
     draw on which, the 1,490 expert-verified references with each passage beside its source, English translations,
     word-level annotations, and every published version of the dataset to download.
 
+!!! tip "Try it online"
+    Two Hugging Face Spaces run LociSimiles in the browser, without installing anything:
+
+    - [Loci Similes Demo](https://huggingface.co/spaces/julian-schelb/Loci-Similes-Demo): the full GUI. Upload a
+      query and a source document and run any of the pipelines.
+    - [Latin Intertextuality Classifier](https://huggingface.co/spaces/julian-schelb/latin-intertextuality-classifier):
+      enter two passages and get the probability of an intertextual link from the default classifier,
+      `xlm-roberta-large-class-lat-intertext-v1`.
+
+    The free Spaces fall asleep after about two days without visitors; the first visit then takes about a minute to
+    wake them.
+
 ## Quick Start
 
 ### Installation
