@@ -63,7 +63,7 @@ pytest -v
 pytest tests/test_document.py
 
 # Run specific test
-pytest tests/test_document.py::TestDocument::test_from_csv
+pytest tests/test_document.py::TestDocumentCreation
 
 # Run with coverage
 pytest --cov=locisimiles --cov-report=term-missing
@@ -180,7 +180,7 @@ Shared fixtures are defined in `conftest.py`:
 ```python
 def test_document_loading(sample_csv_file):
     """Test loading document from CSV."""
-    doc = Document.from_csv(sample_csv_file)
+    doc = Document(sample_csv_file)
     assert len(doc) > 0
 ```
 

@@ -30,16 +30,22 @@ pip install -e ".[dev]"
 LociSimiles works with **Documents** containing **TextSegments**. Each segment represents a unit of text (e.g., a verse, sentence, or passage).
 
 ```python
-from locisimiles import Document, TextSegment
+import pandas as pd
 
-# Create segments manually
-segments = [
-    TextSegment(id="1", text="Arma virumque cano"),
-    TextSegment(id="2", text="Troiae qui primus ab oris"),
-]
+from locisimiles import Document
 
-# Create a document
-doc = Document(segments=segments)
+# Create a document from segments in memory
+doc = Document.from_dataframe(
+    pd.DataFrame(
+        {
+            "seg_id": ["1", "2"],
+            "text": ["Arma virumque cano", "Troiae qui primus ab oris"],
+        }
+    )
+)
+
+for segment in doc:
+    print(segment.id, segment.text)
 ```
 
 ### Loading from CSV
@@ -47,10 +53,10 @@ doc = Document(segments=segments)
 Documents are typically loaded from CSV files:
 
 ```python
-doc = Document.from_csv("texts.csv")
+doc = Document("texts.csv")
 ```
 
-The CSV should have columns for `id` and `text` (column names are configurable).
+The CSV must have the columns `seg_id` and `text`.
 
 ## Pipelines
 

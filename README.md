@@ -8,18 +8,42 @@ references between Latin authors, each passage beside its source, with English
 translations, word-level annotations and every published version of the dataset
 to download.
 
+## Installation
+
+LociSimiles requires Python 3.11 or newer:
+
+```bash
+pip install locisimiles
+```
+
+Optional extras add the Gradio GUI (`gui`), the spaCy similarity filter of the
+rule-based pipeline (`rule-based`), Word2Vec retrieval (`word2vec`), and TF-IDF,
+BM25 and the lexical classifier (`lexical`), for example:
+
+```bash
+pip install "locisimiles[gui,lexical]"
+```
+
 ## Basic Usage
 
 ```python
+from locisimiles import (
+    TwoStagePipeline,
+    load_example_query,
+    load_example_source,
+    pretty_print,
+)
 
-# Load example query and source documents
-query_doc = Document("../data/hieronymus_samples.csv")
-source_doc = Document("../data/vergil_samples.csv")
+# Load the example query and source documents bundled with the package
+# (passages from Jerome and from Vergil). Load your own CSV files with the
+# columns seg_id and text via Document("query.csv").
+query_doc = load_example_query()
+source_doc = load_example_source()
 
 # Load the pipeline with pre-trained models
-pipeline = ClassificationPipelineWithCandidategeneration(
-    classification_name="...",
-    embedding_model_name="...",
+pipeline = TwoStagePipeline(
+    classification_name="julian-schelb/xlm-roberta-large-class-lat-intertext-v1",
+    embedding_model_name="julian-schelb/multilingual-e5-large-emb-lat-intertext-v1",
     device="cpu",
 )
 
@@ -45,7 +69,7 @@ sequence-classification model, LociSimiles preserves the usual
 returning the predicted class label and full class probabilities.
 
 ```python
-pipeline = ClassificationPipelineWithCandidateGeneration(
+pipeline = TwoStagePipeline(
   classification_name="path-or-hf-id-for-trained-multiclass-model",
   embedding_model_name="julian-schelb/multilingual-e5-large-emb-lat-intertext-v1",
   label_names=["no_match", "cit", "cf"],

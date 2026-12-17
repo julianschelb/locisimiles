@@ -17,7 +17,7 @@ LociSimiles enables researchers to detect textual reuse, quotations, and allusio
 pip install locisimiles
 ```
 
-Or install with development dependencies:
+LociSimiles requires Python 3.11 or newer. Or install with development dependencies:
 
 ```bash
 pip install "locisimiles[dev]"
@@ -26,17 +26,19 @@ pip install "locisimiles[dev]"
 ### Basic Usage
 
 ```python
-from locisimiles import Document, RetrievalPipeline
+from locisimiles import RetrievalPipeline, load_example_query, load_example_source, pretty_print
 
-# Load your documents
-source = Document.from_csv("source_texts.csv")
-target = Document.from_csv("target_texts.csv")
+# Example documents bundled with the package: passages from Jerome and Vergil.
+# Load your own CSV files (columns seg_id and text) with Document("texts.csv").
+query = load_example_query()
+source = load_example_source()
 
 # Create retrieval pipeline
-pipeline = RetrievalPipeline()
+pipeline = RetrievalPipeline(device="cpu")
 
-# Find similar passages
-results = pipeline.retrieve(source, target, top_k=5)
+# Find the five most similar source passages for every query passage
+results = pipeline.run(query=query, source=source, top_k=5)
+pretty_print(results)
 ```
 
 ## Documentation
