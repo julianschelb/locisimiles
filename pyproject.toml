@@ -90,7 +90,10 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v"
+addopts = "-v -m 'not integration'"
+markers = [
+    "integration: downloads and runs the published models (deselected by default; run with -m integration)",
+]
 filterwarnings = [
     # pydantic v1 compat layer uses deprecated ForwardRef._evaluate on Python 3.13+
     "ignore::DeprecationWarning:pydantic",
