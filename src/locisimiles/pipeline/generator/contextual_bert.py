@@ -128,11 +128,34 @@ class LatinBertContextualCandidateGenerator(CandidateGeneratorBase):
             if check_tokenizer:
                 self._assert_tokenizer_segments_latin(self.tokenizer, model_ref)
 
-        self.model = AutoModel.from_pretrained(model_ref)
+        self.model = self._load_model(model_ref)
         self.model.to(self.device).eval()
 
         self._source_cache: dict[str, np.ndarray] | None = None
         self._source_cache_doc_id: int | None = None
+
+    # ---------- Model loading ----------
+
+    @staticmethod
+    def _load_model(model_ref: str) -> Any:
+        """Load the encoder, reading a config without ``model_type`` as BERT.
+
+        Latin BERT's ``config.json`` names no ``model_type``. Transformers 4
+        guessed BERT from the repository name; transformers 5 refuses such a
+        checkpoint. Loading it with an explicit ``BertConfig`` gives the same
+        model under both.
+        """
+        try:
+            return AutoModel.from_pretrained(model_ref)
+        except ValueError:
+            from transformers import BertConfig, PretrainedConfig
+
+            config_dict, _ = PretrainedConfig.get_config_dict(model_ref)
+            if "model_type" in config_dict:
+                raise
+            return AutoModel.from_pretrained(
+                model_ref, config=BertConfig.from_pretrained(model_ref)
+            )
 
     # ---------- Tokenizer validation ----------
 
