@@ -311,3 +311,46 @@ class TestPipelineVisibility:
         assert rb["visible"] is False
         assert w2v["visible"] is False
         assert ctx["visible"] is True
+
+
+# ── Error reporting ───────────────────────────────────────────────────
+
+
+class TestProcessingErrors:
+    """A failing pipeline must tell the user why instead of failing silently."""
+
+    def test_missing_word2vec_model_warns_user(self, valid_csv, tmp_path, monkeypatch):
+        from locisimiles_gui import config_stage
+
+        messages = []
+        monkeypatch.setattr(config_stage.gr, "Warning", lambda msg, *a, **k: messages.append(msg))
+
+        missing_model = str(tmp_path / "missing.model")
+        _status, _walk, results, query_doc = config_stage._process_documents(
+            valid_csv,
+            valid_csv,
+            PIPELINE_WORD2VEC,
+            "unused-classifier",
+            "unused-embedder",
+            5,
+            0.5,
+            2,
+            4,
+            3,
+            0.3,
+            False,
+            False,
+            missing_model,
+            0,
+            False,
+            "",
+            "",
+            256,
+            2,
+            True,
+        )
+
+        assert results is None
+        assert query_doc is None
+        assert len(messages) == 1
+        assert messages[0].startswith("Processing failed:")
