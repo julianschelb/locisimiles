@@ -64,6 +64,22 @@ class TestRuleBasedPipelineInit:
             with pytest.raises(ImportError, match="Similarity filter requires spacy"):
                 RuleBasedPipeline(use_similarity=True)
 
+    def test_missing_spacy_model_names_the_install_command(self, monkeypatch):
+        """A missing LatinCy model raises an error that says how to install it."""
+        from locisimiles.pipeline.generator import rule_based
+        from locisimiles.pipeline.rule_based import RuleBasedPipeline
+
+        if not rule_based.SPACY_AVAILABLE:
+            pytest.skip("spacy is not installed")
+
+        def _missing(name):
+            raise OSError(f"[E050] Can't find model '{name}'.")
+
+        monkeypatch.setattr(rule_based.spacy, "load", _missing)
+        pipeline = RuleBasedPipeline(use_similarity=True)
+        with pytest.raises(OSError, match="huggingface.co/latincy/la_core_web_lg"):
+            pipeline.generator._load_spacy_model()
+
 
 class TestRuleBasedTokenization:
     """Tests for tokenization methods."""
