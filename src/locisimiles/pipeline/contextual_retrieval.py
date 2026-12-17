@@ -25,6 +25,9 @@ class LatinBertRetrievalPipeline(Pipeline):
         max_length: Maximum tokenized length per segment.
         min_token_length: Minimum token length retained for scoring.
         use_stopword_filter: Whether to filter common Latin stopwords.
+        subword_encoder_path: Path to Latin BERT's ``latin.subword.encoder``.
+            Required for Latin BERT checkpoints, whose HuggingFace conversions
+            ship no usable tokenizer.
     """
 
     def __init__(
@@ -38,6 +41,7 @@ class LatinBertRetrievalPipeline(Pipeline):
         max_length: int = 256,
         min_token_length: int = 2,
         use_stopword_filter: bool = True,
+        subword_encoder_path: str | Path | None = None,
     ):
         super().__init__(
             generator=LatinBertContextualCandidateGenerator(
@@ -47,6 +51,7 @@ class LatinBertRetrievalPipeline(Pipeline):
                 max_length=max_length,
                 min_token_length=min_token_length,
                 use_stopword_filter=use_stopword_filter,
+                subword_encoder_path=subword_encoder_path,
             ),
             judge=ThresholdJudge(top_k=top_k, similarity_threshold=similarity_threshold),
         )

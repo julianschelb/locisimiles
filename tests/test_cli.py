@@ -4,6 +4,7 @@ Tests command-line interface functionality.
 """
 
 import sys
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -814,6 +815,8 @@ class TestCLIContextualPipelines:
                 "dummy/model",
                 "--latin-bert-max-length",
                 "128",
+                "--latin-bert-subword-encoder",
+                "latin.subword.encoder",
             ],
         ):
             main()
@@ -823,6 +826,7 @@ class TestCLIContextualPipelines:
         call_kwargs = mock_contextual_pipeline.call_args[1]
         assert call_kwargs["model_name"] == "dummy/model"
         assert call_kwargs["max_length"] == 128
+        assert call_kwargs["subword_encoder_path"] == Path("latin.subword.encoder")
 
     @patch("locisimiles.cli.LatinBertTwoStagePipeline")
     @patch("locisimiles.cli.Document")
@@ -869,6 +873,7 @@ class TestCLIContextualPipelines:
         mock_contextual_two_stage.assert_called_once()
         call_kwargs = mock_contextual_two_stage.call_args[1]
         assert call_kwargs["classification_name"] == "custom/classifier"
+        assert call_kwargs["subword_encoder_path"] is None
 
     @patch("locisimiles.cli.Document")
     def test_cli_contextual_model_conflict_errors(self, mock_doc_class, temp_dir, capsys):

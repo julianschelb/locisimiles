@@ -191,6 +191,9 @@ source = Document("source.csv")
 
 pipeline = LatinBertRetrievalPipeline(
     model_name="ashleygong03/bamman-burns-latin-bert",  # or model_path for local
+    # Latin BERT's own subword encoder, from github.com/dbamman/latin-bert
+    # (models/subword_tokenizer_latin/latin.subword.encoder)
+    subword_encoder_path="models/latin.subword.encoder",
     top_k=10,
     similarity_threshold=0.85,
     max_length=256,
