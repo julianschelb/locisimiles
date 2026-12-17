@@ -67,7 +67,7 @@ jobs:
         # The CPU-only PyTorch wheel avoids downloading ~2 GB of CUDA libraries.
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e ".[dev,lexical]"
+          pip install -e ".[dev,lexical,gui]"
 
       - name: Fetch CLTK Latin corpus data
         # cltk has no release supporting Python 3.13 (see the `lexical` extra
