@@ -1,6 +1,6 @@
 """LociSimiles - Intertextuality detection in Latin literature."""
 
-__version__ = "2.1.4"
+__version__ = "2.2.0"
 
 from locisimiles.datasets import (
     load_example_ground_truth,

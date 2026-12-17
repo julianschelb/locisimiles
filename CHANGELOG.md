@@ -2,6 +2,78 @@
 
 <!-- version list -->
 
+## v2.2.0 (2026-12-17)
+
+### Bug Fixes
+
+- Install sentencepiece for the POS filter of the rule-based pipeline
+  ([`4230fff`](https://github.com/julianschelb/locisimiles/commit/4230fff2297666f172ae5837b59731fb1ea6bbaf))
+
+- Let the Latin BERT pipelines and the CLI take the subword encoder
+  ([`bd06b59`](https://github.com/julianschelb/locisimiles/commit/bd06b599de91ab2881055531573bd6e93ef4f69c))
+
+- Load Latin BERT under transformers 5
+  ([`b8509c8`](https://github.com/julianschelb/locisimiles/commit/b8509c8ebe15e1a4bbe46b02b8c9a566b59ef57e))
+
+- Name a working install route for the similarity filter's spaCy model
+  ([`5abdbf3`](https://github.com/julianschelb/locisimiles/commit/5abdbf34aeae02ca5854a91a83e54ce120731c88))
+
+- **gui**: Drop the pydantic pin from the gui extra
+  ([`f6d6cf9`](https://github.com/julianschelb/locisimiles/commit/f6d6cf91410aed0301cd88152e5027f96dc6a3dd))
+
+- **gui**: Offer SPhilBerta under its canonical model id
+  ([`f3f0a6a`](https://github.com/julianschelb/locisimiles/commit/f3f0a6aec2b17c96572b1320555ad215b1e22159))
+
+- **gui**: Require Gradio 6
+  ([`7ed1ca7`](https://github.com/julianschelb/locisimiles/commit/7ed1ca73950631a9ba75bdb9e8171ccf4cb55765))
+
+- **gui**: Show pipeline errors in the browser
+  ([`89eb4c6`](https://github.com/julianschelb/locisimiles/commit/89eb4c629684012333417ae897a493246818f85c))
+
+### Continuous Integration
+
+- Add a monthly dependabot configuration
+  ([`2c69a76`](https://github.com/julianschelb/locisimiles/commit/2c69a76f29d991538cc3fb3f0b802106266be6fb))
+
+- Install the gui extra in the test job
+  ([`be6c6f0`](https://github.com/julianschelb/locisimiles/commit/be6c6f0b974639b0097e9e38155295724bd13876))
+
+- Pin astral-sh/ruff-action to v4.1.0, which publishes no v4 tag
+  ([`675b174`](https://github.com/julianschelb/locisimiles/commit/675b174e4164f274796a29d4e922099cccf7ee5d))
+
+- Update the GitHub Actions, ruff and the pre-commit hooks
+  ([`4fa7c3e`](https://github.com/julianschelb/locisimiles/commit/4fa7c3e47c581bc279f5d208175ab27a20e72202))
+
+### Documentation
+
+- Link the Loci Similes demos on Hugging Face Spaces
+  ([`5f29ba4`](https://github.com/julianschelb/locisimiles/commit/5f29ba48e203ce556eb877a61c07b233f80f9292))
+
+- Make the quick starts in the README and the docs runnable
+  ([`956c5be`](https://github.com/julianschelb/locisimiles/commit/956c5bebd30358aad051b5d1eb29690efeab767f))
+
+### Features
+
+- Require Python 3.11 or newer and test on Python 3.14
+  ([`4103619`](https://github.com/julianschelb/locisimiles/commit/4103619d48e3b4ee22b4bd3ea2bbc71c0f83f5f1))
+
+- Support transformers 5, sentence-transformers 6, datasets 5 and pandas 3
+  ([`57de831`](https://github.com/julianschelb/locisimiles/commit/57de8311138e60b4012cbdc148b9bb3699dfe909))
+
+### Refactoring
+
+- **gui**: Drop column_limits, which Gradio 6 does not implement yet
+  ([`0bb239b`](https://github.com/julianschelb/locisimiles/commit/0bb239bd811501bfb962f722bf96889d577a8abf))
+
+- **gui**: Use Gradio 6's column_count instead of the deprecated col_count
+  ([`104d800`](https://github.com/julianschelb/locisimiles/commit/104d8005a67449266c7b7c93199e2a7a4cc7d2f7))
+
+### Testing
+
+- Run the published models weekly against stored reference outputs
+  ([`f9ec243`](https://github.com/julianschelb/locisimiles/commit/f9ec243c8bb0d901bd7c15e393a0500592896cbc))
+
+
 ## v2.1.4 (2026-12-16)
 
 ### Bug Fixes
