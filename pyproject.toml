@@ -18,6 +18,9 @@ dependencies = [
     "chromadb (>=0.4.0,<2.0.0)",
     "accelerate (>=0.20.0)",
     "datasets (>=2.14.0,<6.0.0)",
+    # The POS model of the rule-based HTRG filter (enelpol/evalatin2022-pos-open)
+    # ships only a SentencePiece vocabulary, which transformers reads with it.
+    "sentencepiece (>=0.2.0,<1.0.0)",
 ]
 
 [project.optional-dependencies]
