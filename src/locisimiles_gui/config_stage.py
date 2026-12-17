@@ -273,7 +273,7 @@ def _process_documents(
                 and normalized_model_name
                 and normalized_model_name != DEFAULT_CONTEXTUAL_BERT_MODEL_NAME
             ):
-                gr.Error(
+                gr.Warning(
                     "Provide either a contextual HF model name or a local model path, not both."
                 )
                 return gr.update(visible=False), gr.Walkthrough(selected=1), None, None
@@ -296,7 +296,7 @@ def _process_documents(
                 and normalized_model_name
                 and normalized_model_name != DEFAULT_CONTEXTUAL_BERT_MODEL_NAME
             ):
-                gr.Error(
+                gr.Warning(
                     "Provide either a contextual HF model name or a local model path, not both."
                 )
                 return gr.update(visible=False), gr.Walkthrough(selected=1), None, None
@@ -311,7 +311,7 @@ def _process_documents(
                 use_stopword_filter=bool(contextual_use_stopword_filter),
             )
         else:
-            gr.Error(f"Unknown pipeline type: {pipeline_type}")
+            gr.Warning(f"Unknown pipeline type: {pipeline_type}")
             return gr.update(visible=False), gr.Walkthrough(selected=1), None, None
 
         # Load documents
@@ -354,7 +354,7 @@ def _process_documents(
         import traceback
 
         traceback.print_exc()
-        gr.Error(f"Processing failed: {str(e)}")
+        gr.Warning(f"Processing failed: {str(e)}")
         return (
             gr.update(visible=False),  # Hide processing status
             gr.Walkthrough(selected=1),  # Stay on Configuration step
