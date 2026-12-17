@@ -11,13 +11,13 @@ readme = "README.md"
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "numpy (>=1.24.0,<3.0.0)",
-    "pandas (>=2.0.0,<3.0.0)",
+    "pandas (>=2.0.0,<4.0.0)",
     "torch (>=2.0.0,<3.0.0)",
-    "sentence-transformers (>=3.0.0,<6.0.0)",
-    "transformers (>=4.30.0,<5.0.0)",
+    "sentence-transformers (>=3.0.0,<7.0.0)",
+    "transformers (>=4.30.0,<6.0.0)",
     "chromadb (>=0.4.0,<2.0.0)",
     "accelerate (>=0.20.0)",
-    "datasets (>=2.14.0,<4.0.0)",
+    "datasets (>=2.14.0,<6.0.0)",
 ]
 
 [project.optional-dependencies]
@@ -41,6 +41,8 @@ lexical = [
     # cltk 1.x holds NumPy below 2, and pyarrow 26 (pulled in by datasets)
     # refuses to import with NumPy 1.
     "pyarrow (<26.0.0) ; python_version < '3.13'",
+    # pandas 3 requires NumPy 2; stating it here saves pip a long backtrack.
+    "pandas (<3.0.0) ; python_version < '3.13'",
     "scikit-learn (>=1.3.0,<2.0.0)",
     "rank-bm25 (>=0.2.2,<0.3.0)",
     "joblib (>=1.3.0)",
